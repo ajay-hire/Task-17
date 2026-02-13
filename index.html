@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium E-Commerce Mega Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: "#eff6ff",
+                            100: "#dbeafe",
+                            200: "#bfdbfe",
+                            300: "#93c5fd",
+                            400: "#60a5fa",
+                            500: "#3b82f6",
+                            600: "#2563eb",
+                            700: "#1d4ed8",
+                            800: "#1e40af",
+                            900: "#1e3a8a",
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Custom animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .mega-menu {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .mobile-menu {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .link-underline {
+            position: relative;
+        }
+
+        .link-underline::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .link-underline:hover::after {
+            width: 100%;
+        }
+
+        /* Smooth transitions */
+        * {
+            transition-property:
+                background-color, border-color, color, fill, stroke;
+            transition-duration: 200ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Prevent transition on page load */
+        .no-transition {
+            transition: none !important;
+        }
+    </style>
+</head>
+
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navigation Bar -->
+    <nav
+        class="sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="flex items-center space-x-2">
+                        <div
+                            class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900 dark:text-white">ShopPro</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex lg:items-center lg:space-x-8">
+                    <a href="#"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium link-underline">Home</a>
+
+                    <!-- Shop Mega Menu -->
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium link-underline">
+                            <span>Shop</span>
+                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Mega Menu Dropdown -->
+                        <div
+                            class="absolute left-1/2 -translate-x-1/2 mt-6 w-screen max-w-5xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+                            <div
+                                class="mega-menu bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-8">
+                                <div class="grid grid-cols-4 gap-8">
+                                    <!-- Column 1 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Electronics
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Smartphones</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Laptops
+                                                    & Computers</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Tablets
+                                                    & E-readers</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Audio
+                                                    & Headphones</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Cameras
+                                                    & Photography</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Smart
+                                                    Home Devices</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 2 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Fashion
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Men's
+                                                    Clothing</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Women's
+                                                    Clothing</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Shoes
+                                                    & Sneakers</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Accessories</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Watches
+                                                    & Jewelry</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Bags
+                                                    & Luggage</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 3 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Home & Living
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Furniture</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Kitchen
+                                                    & Dining</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Bedding
+                                                    & Bath</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Home
+                                                    Decor</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Lighting</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Garden
+                                                    & Outdoor</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 4 - Promotional Banner -->
+                                    <div
+                                        class="bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl p-6 text-white flex flex-col justify-between">
+                                        <div>
+                                            <span
+                                                class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">New
+                                                Arrivals</span>
+                                            <h3 class="text-lg font-bold mb-2">
+                                                Winter Collection 2025
+                                            </h3>
+                                            <p class="text-sm text-primary-100 mb-4">
+                                                Discover our latest products with up to 50% off
+                                            </p>
+                                        </div>
+                                        <a href="#"
+                                            class="inline-flex items-center justify-center px-4 py-2 bg-white text-primary-600 rounded-lg font-semibold text-sm hover:bg-primary-50 transition-colors">
+                                            Shop Now
+                                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Mega Menu -->
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium link-underline">
+                            <span>Categories</span>
+                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Categories Mega Menu Dropdown -->
+                        <div
+                            class="absolute left-1/2 -translate-x-1/2 mt-6 w-screen max-w-5xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+                            <div
+                                class="mega-menu bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-8">
+                                <div class="grid grid-cols-4 gap-8">
+                                    <!-- Column 1 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Sports & Fitness
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Exercise
+                                                    Equipment</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Athletic
+                                                    Apparel</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Outdoor
+                                                    Recreation</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Sports
+                                                    Nutrition</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Team
+                                                    Sports</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Yoga
+                                                    & Pilates</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 2 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Beauty & Health
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Skincare</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Makeup
+                                                    & Cosmetics</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Haircare</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Fragrances</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Personal
+                                                    Care</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Wellness
+                                                    Products</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 3 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Books & Media
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Bestsellers</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Fiction
+                                                    & Literature</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Non-Fiction</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Movies
+                                                    & TV</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Music</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Video
+                                                    Games</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 4 - Promotional Banner -->
+                                    <div
+                                        class="bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl p-6 text-white flex flex-col justify-between">
+                                        <div>
+                                            <span
+                                                class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">Limited
+                                                Time</span>
+                                            <h3 class="text-lg font-bold mb-2">Exclusive Deals</h3>
+                                            <p class="text-sm text-purple-100 mb-4">
+                                                Members get extra 20% off on selected categories
+                                            </p>
+                                        </div>
+                                        <a href="#"
+                                            class="inline-flex items-center justify-center px-4 py-2 bg-white text-purple-600 rounded-lg font-semibold text-sm hover:bg-purple-50 transition-colors">
+                                            Browse Deals
+                                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brands Mega Menu -->
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium link-underline">
+                            <span>Brands</span>
+                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Brands Mega Menu Dropdown -->
+                        <div
+                            class="absolute left-1/2 -translate-x-1/2 mt-6 w-screen max-w-5xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+                            <div
+                                class="mega-menu bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-8">
+                                <div class="grid grid-cols-4 gap-8">
+                                    <!-- Column 1 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Premium Brands
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Apple</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Samsung</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Sony</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Nike</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Adidas</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Puma</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 2 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Fashion Labels
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Zara</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">H&M</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Uniqlo</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Levi's</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Ralph
+                                                    Lauren</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Tommy
+                                                    Hilfiger</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 3 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Tech Brands
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Dell</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">HP</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Lenovo</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Microsoft</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">LG</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Canon</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 4 - Promotional Banner -->
+                                    <div
+                                        class="bg-gradient-to-br from-orange-500 to-red-600 rounded-xl p-6 text-white flex flex-col justify-between">
+                                        <div>
+                                            <span
+                                                class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">Featured</span>
+                                            <h3 class="text-lg font-bold mb-2">Top Brands Sale</h3>
+                                            <p class="text-sm text-orange-100 mb-4">
+                                                Exclusive discounts on premium brands
+                                            </p>
+                                        </div>
+                                        <a href="#"
+                                            class="inline-flex items-center justify-center px-4 py-2 bg-white text-orange-600 rounded-lg font-semibold text-sm hover:bg-orange-50 transition-colors">
+                                            View All Brands
+                                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Mega Menu -->
+                    <div class="relative group">
+                        <button
+                            class="flex items-center space-x-1 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium link-underline">
+                            <span>Services</span>
+                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Services Mega Menu Dropdown -->
+                        <div
+                            class="absolute left-1/2 -translate-x-1/2 mt-6 w-screen max-w-5xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+                            <div
+                                class="mega-menu bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-8">
+                                <div class="grid grid-cols-4 gap-8">
+                                    <!-- Column 1 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Customer Care
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Order
+                                                    Tracking</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Returns
+                                                    & Refunds</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Shipping
+                                                    Info</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Product
+                                                    Registration</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Warranty
+                                                    Claims</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Live
+                                                    Chat Support</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 2 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Installation
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">TV
+                                                    Mounting</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Smart
+                                                    Home Setup</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Appliance
+                                                    Install</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Computer
+                                                    Assembly</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Furniture
+                                                    Assembly</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Book
+                                                    Appointment</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 3 -->
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">
+                                            Business Solutions
+                                        </h3>
+                                        <ul class="space-y-3">
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Bulk
+                                                    Orders</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Corporate
+                                                    Accounts</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Custom
+                                                    Branding</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Dropshipping</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Wholesale
+                                                    Pricing</a>
+                                            </li>
+                                            <li>
+                                                <a href="#"
+                                                    class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 text-sm">Partner
+                                                    Program</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- Column 4 - Promotional Banner -->
+                                    <div
+                                        class="bg-gradient-to-br from-teal-500 to-cyan-600 rounded-xl p-6 text-white flex flex-col justify-between">
+                                        <div>
+                                            <span
+                                                class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">Premium</span>
+                                            <h3 class="text-lg font-bold mb-2">VIP Membership</h3>
+                                            <p class="text-sm text-teal-100 mb-4">
+                                                Get free installation & priority support
+                                            </p>
+                                        </div>
+                                        <a href="#"
+                                            class="inline-flex items-center justify-center px-4 py-2 bg-white text-teal-600 rounded-lg font-semibold text-sm hover:bg-teal-50 transition-colors">
+                                            Learn More
+                                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M9 5l7 7-7 7" />
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium link-underline">Contact</a>
+                </div>
+
+                <!-- Right Side Icons -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Icon -->
+                    <button
+                        class="p-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </button>
+
+                    <!-- Cart Icon -->
+                    <button
+                        class="p-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors relative">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span
+                            class="absolute -top-1 -right-1 bg-primary-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold">3</span>
+                    </button>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle"
+                        class="p-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuToggle"
+                        class="lg:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                        <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 lg:hidden hidden">
+        <!-- Overlay -->
+        <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" id="mobileMenuOverlay"></div>
+
+        <!-- Slide-in Menu -->
+        <div
+            class="mobile-menu fixed inset-y-0 left-0 w-80 max-w-full bg-white dark:bg-gray-900 shadow-2xl overflow-y-auto">
+            <div class="p-6">
+                <!-- Mobile Logo -->
+                <div class="flex items-center justify-between mb-8">
+                    <a href="#" class="flex items-center space-x-2">
+                        <div
+                            class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-gray-900 dark:text-white">ShopPro</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Navigation -->
+                <nav class="space-y-2">
+                    <a href="#"
+                        class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium">Home</a>
+
+                    <!-- Shop Accordion -->
+                    <div class="border-b border-gray-200 dark:border-gray-700">
+                        <button
+                            class="flex items-center justify-between w-full px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium accordion-trigger">
+                            <span>Shop</span>
+                            <svg class="w-5 h-5 transition-transform duration-300 accordion-icon" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="accordion-content hidden overflow-hidden">
+                            <div class="pb-4 pt-2 space-y-4">
+                                <!-- Electronics -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Electronics
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Smartphones</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Laptops
+                                                & Computers</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Tablets
+                                                & E-readers</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Audio
+                                                & Headphones</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Fashion -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Fashion
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Men's
+                                                Clothing</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Women's
+                                                Clothing</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Shoes
+                                                & Sneakers</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Accessories</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Promotional Card -->
+                                <div
+                                    class="mx-4 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl p-4 text-white">
+                                    <span
+                                        class="inline-block px-2 py-1 bg-white/20 rounded-full text-xs font-semibold mb-2">New
+                                        Arrivals</span>
+                                    <h4 class="text-sm font-bold mb-1">
+                                        Winter Collection 2025
+                                    </h4>
+                                    <p class="text-xs text-primary-100 mb-3">Up to 50% off</p>
+                                    <a href="#" class="inline-flex items-center text-xs font-semibold hover:underline">
+                                        Shop Now
+                                        <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Accordion -->
+                    <div class="border-b border-gray-200 dark:border-gray-700">
+                        <button
+                            class="flex items-center justify-between w-full px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium accordion-trigger">
+                            <span>Categories</span>
+                            <svg class="w-5 h-5 transition-transform duration-300 accordion-icon" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="accordion-content hidden overflow-hidden">
+                            <div class="pb-4 pt-2 space-y-4">
+                                <!-- Sports & Fitness -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Sports & Fitness
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Exercise
+                                                Equipment</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Athletic
+                                                Apparel</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Outdoor
+                                                Recreation</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Sports
+                                                Nutrition</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Beauty & Health -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Beauty & Health
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Skincare</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Makeup
+                                                & Cosmetics</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Haircare</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Fragrances</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Promotional Card -->
+                                <div
+                                    class="mx-4 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl p-4 text-white">
+                                    <span
+                                        class="inline-block px-2 py-1 bg-white/20 rounded-full text-xs font-semibold mb-2">Limited
+                                        Time</span>
+                                    <h4 class="text-sm font-bold mb-1">Exclusive Deals</h4>
+                                    <p class="text-xs text-purple-100 mb-3">Extra 20% off</p>
+                                    <a href="#" class="inline-flex items-center text-xs font-semibold hover:underline">
+                                        Browse Deals
+                                        <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brands Accordion -->
+                    <div class="border-b border-gray-200 dark:border-gray-700">
+                        <button
+                            class="flex items-center justify-between w-full px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium accordion-trigger">
+                            <span>Brands</span>
+                            <svg class="w-5 h-5 transition-transform duration-300 accordion-icon" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="accordion-content hidden overflow-hidden">
+                            <div class="pb-4 pt-2 space-y-4">
+                                <!-- Premium Brands -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Premium Brands
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Apple</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Samsung</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Sony</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Nike</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Fashion Labels -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Fashion Labels
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Zara</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">H&M</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Uniqlo</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Levi's</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Promotional Card -->
+                                <div
+                                    class="mx-4 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl p-4 text-white">
+                                    <span
+                                        class="inline-block px-2 py-1 bg-white/20 rounded-full text-xs font-semibold mb-2">Featured</span>
+                                    <h4 class="text-sm font-bold mb-1">Top Brands Sale</h4>
+                                    <p class="text-xs text-orange-100 mb-3">
+                                        Exclusive discounts
+                                    </p>
+                                    <a href="#" class="inline-flex items-center text-xs font-semibold hover:underline">
+                                        View All Brands
+                                        <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Accordion -->
+                    <div class="border-b border-gray-200 dark:border-gray-700">
+                        <button
+                            class="flex items-center justify-between w-full px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium accordion-trigger">
+                            <span>Services</span>
+                            <svg class="w-5 h-5 transition-transform duration-300 accordion-icon" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div class="accordion-content hidden overflow-hidden">
+                            <div class="pb-4 pt-2 space-y-4">
+                                <!-- Customer Care -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Customer Care
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Order
+                                                Tracking</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Returns
+                                                & Refunds</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Shipping
+                                                Info</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Live
+                                                Chat Support</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Installation -->
+                                <div class="px-4">
+                                    <h4
+                                        class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">
+                                        Installation
+                                    </h4>
+                                    <ul class="space-y-2 ml-2">
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">TV
+                                                Mounting</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Smart
+                                                Home Setup</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Appliance
+                                                Install</a>
+                                        </li>
+                                        <li>
+                                            <a href="#"
+                                                class="block text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 py-1">Book
+                                                Appointment</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- Promotional Card -->
+                                <div class="mx-4 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-xl p-4 text-white">
+                                    <span
+                                        class="inline-block px-2 py-1 bg-white/20 rounded-full text-xs font-semibold mb-2">Premium</span>
+                                    <h4 class="text-sm font-bold mb-1">VIP Membership</h4>
+                                    <p class="text-xs text-teal-100 mb-3">Free installation</p>
+                                    <a href="#" class="inline-flex items-center text-xs font-semibold hover:underline">
+                                        Learn More
+                                        <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#"
+                        class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg font-medium">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section (Demo Content) -->
+    <div class="relative bg-gradient-to-br from-primary-50 to-primary-100 dark:from-gray-800 dark:to-gray-900 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                    Premium E-Commerce Mega Menu
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">
+                    Fully responsive with dark mode support
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span
+                        class="px-4 py-2 bg-white dark:bg-gray-800 rounded-full text-sm font-semibold text-gray-700 dark:text-gray-300 shadow-sm">✨
+                        Smooth Animations</span>
+                    <span
+                        class="px-4 py-2 bg-white dark:bg-gray-800 rounded-full text-sm font-semibold text-gray-700 dark:text-gray-300 shadow-sm">📱
+                        Mobile Friendly</span>
+                    <span
+                        class="px-4 py-2 bg-white dark:bg-gray-800 rounded-full text-sm font-semibold text-gray-700 dark:text-gray-300 shadow-sm">🎨
+                        Professional Design</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem("theme") || "light";
+        if (currentTheme === "dark") {
+            html.classList.add("dark");
+        }
+
+        darkModeToggle.addEventListener("click", () => {
+            html.classList.toggle("dark");
+            const theme = html.classList.contains("dark") ? "dark" : "light";
+            localStorage.setItem("theme", theme);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
+        const hamburgerIcon = document.getElementById("hamburgerIcon");
+        const closeIcon = document.getElementById("closeIcon");
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove("hidden");
+            hamburgerIcon.classList.add("hidden");
+            closeIcon.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add("hidden");
+            hamburgerIcon.classList.remove("hidden");
+            closeIcon.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        mobileMenuToggle.addEventListener("click", () => {
+            if (mobileMenu.classList.contains("hidden")) {
+                openMobileMenu();
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        mobileMenuOverlay.addEventListener("click", closeMobileMenu);
+
+        // Mobile Accordion
+        const accordionTriggers = document.querySelectorAll(".accordion-trigger");
+
+        accordionTriggers.forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+                const content = trigger.nextElementSibling;
+                const icon = trigger.querySelector(".accordion-icon");
+
+                // Close other accordions
+                accordionTriggers.forEach((otherTrigger) => {
+                    if (otherTrigger !== trigger) {
+                        const otherContent = otherTrigger.nextElementSibling;
+                        const otherIcon = otherTrigger.querySelector(".accordion-icon");
+                        otherContent.classList.add("hidden");
+                        otherIcon.style.transform = "rotate(0deg)";
+                    }
+                });
+
+                // Toggle current accordion
+                if (content.classList.contains("hidden")) {
+                    content.classList.remove("hidden");
+                    icon.style.transform = "rotate(180deg)";
+                } else {
+                    content.classList.add("hidden");
+                    icon.style.transform = "rotate(0deg)";
+                }
+            });
+        });
+
+        // Prevent FOUC (Flash of Unstyled Content)
+        window.addEventListener("load", () => {
+            document.body.classList.remove("no-transition");
+        });
+    </script>
+</body>
+
+</html>
